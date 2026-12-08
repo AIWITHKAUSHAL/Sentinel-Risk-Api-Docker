@@ -1,0 +1,9 @@
+{
+  "image_id": "sha256:513199399454b52a19200ef8b7ae21c3dd8b8753989dace251685f3ebd28dffe",
+  "triggers": {
+    "app": "92ac65c167b746bd318af9be47d723ad721100abbebdeff96a26a79d3b7e0523",
+    "dockerfile": "96a81d4c7265445d53ed58c0e5c36a64a49ad485d1e437756719b328c311f1be",
+    "dockerignore": "38ffb3a08c5a86345a5da78acffe042e9eb5a98a5d6e81b48a41b8cdf3c1159e"
+  },
+  "container_id": "e0ee26bb8de34712438b06ba50de63d5332a8c4e693c686f6abee7c46fdc2246"
+}

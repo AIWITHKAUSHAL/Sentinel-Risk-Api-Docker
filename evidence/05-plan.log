@@ -1,0 +1,94 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.sentinel will be created
+  + resource "docker_container" "sentinel" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "PORT=8000",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "sentinel-risk-api-dev"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + platform                                    = (known after apply)
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = true
+      + wait_timeout                                = 120
+
+      + healthcheck (known after apply)
+
+      + labels (known after apply)
+
+      + ports {
+          + external = 8000
+          + internal = 8000
+          + ip       = "127.0.0.1"
+          + protocol = "tcp"
+        }
+    }
+
+  # docker_image.sentinel will be created
+  + resource "docker_image" "sentinel" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = false
+      + name         = "sentinel-risk-api:dev"
+      + repo_digest  = (known after apply)
+      + triggers     = {
+          + "app"          = "92ac65c167b746bd318af9be47d723ad721100abbebdeff96a26a79d3b7e0523"
+          + "dockerfile"   = "96a81d4c7265445d53ed58c0e5c36a64a49ad485d1e437756719b328c311f1be"
+          + "dockerignore" = "38ffb3a08c5a86345a5da78acffe042e9eb5a98a5d6e81b48a41b8cdf3c1159e"
+        }
+
+      + build {
+          + additional_contexts = []
+          + cache_from          = []
+          + cache_to            = []
+          + context             = "/Users/kaushlendrakumargupta/Sentinel Risk Api Docker"
+          + dockerfile          = "Dockerfile"
+          + extra_hosts         = []
+          + remove              = true
+          + security_opt        = []
+          + tag                 = []
+          + use_legacy_builder  = false
+            # (15 unchanged attributes hidden)
+        }
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + api_url      = "http://localhost:8000"
+  + container_id = (known after apply)
+  + health_url   = "http://localhost:8000/health"
+  + swagger_url  = "http://localhost:8000/docs"

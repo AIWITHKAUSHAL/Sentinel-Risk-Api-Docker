@@ -1,0 +1,5 @@
+Health: {"status": "ok", "service": "sentinel", "version": "1.0.0"}
+clean: {"risk_score": 0, "reason_codes": []}
+risky-device: {"risk_score": 55, "reason_codes": ["R01", "R03", "R05"]}
+risky-account: {"risk_score": 100, "reason_codes": ["R01", "R02", "R03", "R04", "R05", "R06"]}
+PASS: three examples, every rule, boundary cases, optional account age, and invalid inputs.

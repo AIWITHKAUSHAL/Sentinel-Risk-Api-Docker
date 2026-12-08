@@ -1,0 +1,139 @@
+docker_image.sentinel: Refreshing state... [id=sha256:513199399454b52a19200ef8b7ae21c3dd8b8753989dace251685f3ebd28dffesentinel-risk-api:dev]
+docker_container.sentinel: Refreshing state... [id=e0ee26bb8de34712438b06ba50de63d5332a8c4e693c686f6abee7c46fdc2246]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # docker_container.sentinel must be replaced
+-/+ resource "docker_container" "sentinel" {
+      + bridge                                      = (known after apply)
+      ~ command                                     = [
+          - "sh",
+          - "-c",
+          - "exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}",
+        ] -> (known after apply)
+      + container_logs                              = (known after apply)
+      - cpu_shares                                  = 0 -> null
+      - device_cgroup_rules                         = [] -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      ~ entrypoint                                  = [] -> (known after apply)
+      + exit_code                                   = (known after apply)
+      - group_add                                   = [] -> null
+      ~ hostname                                    = "e0ee26bb8de3" -> (known after apply)
+      ~ id                                          = "e0ee26bb8de34712438b06ba50de63d5332a8c4e693c686f6abee7c46fdc2246" -> (known after apply)
+      ~ image                                       = "sha256:513199399454b52a19200ef8b7ae21c3dd8b8753989dace251685f3ebd28dffe" -> (known after apply) # forces replacement
+      ~ init                                        = false -> (known after apply)
+      ~ ipc_mode                                    = "private" -> (known after apply)
+      ~ log_driver                                  = "local" -> (known after apply)
+      - log_opts                                    = {} -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+        name                                        = "sentinel-risk-api-dev"
+      ~ network_data                                = [
+          - {
+              - gateway                   = "172.17.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.17.0.2"
+              - ip_prefix_length          = 16
+              - mac_address               = "26:c3:31:32:86:f5"
+              - network_name              = "bridge"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+      ~ platform                                    = "linux" -> (known after apply)
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      ~ runtime                                     = "runc" -> (known after apply)
+      ~ security_opts                               = [] -> (known after apply)
+      ~ shm_size                                    = 64 -> (known after apply)
+      + stop_signal                                 = (known after apply)
+      ~ stop_timeout                                = 0 -> (known after apply)
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - user                                        = "sentinel" -> null
+      - working_dir                                 = "/app" -> null
+        # (19 unchanged attributes hidden)
+
+      ~ healthcheck (known after apply)
+      - healthcheck {
+          - interval       = "5s" -> null
+          - retries        = 12 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "5s" -> null
+          - test           = [
+              - "CMD-SHELL",
+              - "python -c \"import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/health', timeout=2)\"",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      ~ labels (known after apply)
+
+        # (1 unchanged block hidden)
+    }
+
+  # docker_image.sentinel must be replaced
+-/+ resource "docker_image" "sentinel" {
+      ~ id           = "sha256:513199399454b52a19200ef8b7ae21c3dd8b8753989dace251685f3ebd28dffesentinel-risk-api:dev" -> (known after apply)
+      ~ image_id     = "sha256:513199399454b52a19200ef8b7ae21c3dd8b8753989dace251685f3ebd28dffe" -> (known after apply)
+        name         = "sentinel-risk-api:dev"
+      + repo_digest  = (known after apply)
+      ~ triggers     = { # forces replacement
+          ~ "app"          = "92ac65c167b746bd318af9be47d723ad721100abbebdeff96a26a79d3b7e0523" -> "984120f2c664ecfda57c2173433543e1da75f47be6b3990fa99207aeb5d26ed8"
+            # (2 unchanged elements hidden)
+        }
+        # (1 unchanged attribute hidden)
+
+      - build {
+          - additional_contexts = [] -> null
+          - build_args          = {} -> null
+          - cache_from          = [] -> null
+          - cache_to            = [] -> null
+          - context             = "/Users/kaushlendrakumargupta/Sentinel Risk Api Docker" -> null
+          - cpu_period          = 0 -> null
+          - cpu_quota           = 0 -> null
+          - cpu_shares          = 0 -> null
+          - dockerfile          = "Dockerfile" -> null
+          - extra_hosts         = [] -> null
+          - force_remove        = false -> null
+          - label               = {} -> null
+          - labels              = {} -> null
+          - memory              = 0 -> null
+          - memory_swap         = 0 -> null
+          - no_cache            = false -> null
+          - pull_parent         = false -> null
+          - remove              = true -> null
+          - security_opt        = [] -> null
+          - shm_size            = 0 -> null
+          - squash              = false -> null
+          - suppress_output     = false -> null
+          - tag                 = [] -> null
+          - use_legacy_builder  = false -> null
+            # (15 unchanged attributes hidden)
+        }
+      + build {
+          + additional_contexts = []
+          + cache_from          = []
+          + cache_to            = []
+          + context             = "/Users/kaushlendrakumargupta/Sentinel Risk Api Docker"
+          + dockerfile          = "Dockerfile"
+          + extra_hosts         = []
+          + remove              = true
+          + security_opt        = []
+          + tag                 = []
+          + use_legacy_builder  = false
+            # (15 unchanged attributes hidden)
+        }
+    }
+
+Plan: 2 to add, 0 to change, 2 to destroy.
+
+Changes to Outputs:
+  ~ container_id = "e0ee26bb8de34712438b06ba50de63d5332a8c4e693c686f6abee7c46fdc2246" -> (known after apply)

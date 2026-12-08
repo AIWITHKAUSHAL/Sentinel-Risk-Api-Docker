@@ -1,0 +1,7 @@
+docker_image.sentinel: Refreshing state... [id=sha256:7ca95e1fc107affa2fdd8f12553225126fd024a4bc7e4d2415caefaaa41a5232sentinel-risk-api:dev]
+docker_container.sentinel: Refreshing state... [id=31156ff6ec8435d849769c7a9b04ed86571d8263867f8c86a45bf176562652a5]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

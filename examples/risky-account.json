@@ -1,0 +1,9 @@
+{
+  "amount": 1000,
+  "customer_avg_90d": 100,
+  "is_new_device": true,
+  "distance_km": 900,
+  "hour": 1,
+  "failed_attempts": 4,
+  "account_age_days": 2
+}
